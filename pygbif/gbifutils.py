@@ -102,7 +102,9 @@ def is_not_none(x):
     return x.__class__.__name__ != "NoneType"
 
 
-gbif_baseurl = "https://api.gbif.org/v1/"
+# gbif_baseurl = "https://api.gbif.org/v1/"
+gbif_baseurl = "https://api.gbif-uat.org/v1/"
+
 
 requests_argset = [
     "timeout",

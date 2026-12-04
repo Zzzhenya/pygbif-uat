@@ -11,7 +11,7 @@ changes = changes.replace(":issue:", "")
 long_description = readme + "\n\n" + changes
 
 setup(
-    name="pygbif",
+    name="pygbif-uat",
     version="0.7.0",
     description="Python client for GBIF",
     long_description=long_description,
@@ -45,5 +45,5 @@ setup(
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11"
     ],
-    keywords = ['gbif', 'biodiversity', 'specimens', 'API', 'web-services', 'occurrences', 'species', 'taxonomy'],
+    keywords = ['gbif', 'biodiversity', 'specimens', 'API', 'web-services', 'occurrences', 'species', 'taxonomy', 'uat'],
 )
