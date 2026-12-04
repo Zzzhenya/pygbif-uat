@@ -1,5 +1,5 @@
 import warnings
-from pygbif.gbifutils import gbif_baseurl, bool2str, gbif_GET, check_param_lens
+from pygbif_uat.gbifutils import gbif_baseurl, bool2str, gbif_GET, check_param_lens
 
 # Sentinel value to distinguish default checklistKey from explicit None
 _DEFAULT_CHECKLIST = object()

@@ -1,6 +1,6 @@
 import re
 
-from pygbif.gbifutils import (
+from pygbif_uat.gbifutils import (
     gbif_baseurl,
     gbif_GET,
     len2,

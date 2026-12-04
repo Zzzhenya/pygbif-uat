@@ -20,7 +20,7 @@ import os
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 sys.path.insert(0, os.path.abspath(".."))
 
-import pygbif
+import pygbif_uat
 
 # -- General configuration ------------------------------------------------
 
@@ -64,7 +64,7 @@ author = u"Scott Chamberlain"
 # built documents.
 #
 # The short X.Y version.
-version = pygbif.__version__
+version = pygbif_uat.__version__
 # The full version, including alpha/beta/rc tags.
 release = version
 

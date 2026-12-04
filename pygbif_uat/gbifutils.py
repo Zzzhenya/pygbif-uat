@@ -1,6 +1,7 @@
 import requests
 import re
-import pygbif
+import pygbif_uat
+
 
 # import requests_cache
 # from requests_cache.core import remove_expired_responses
@@ -90,7 +91,7 @@ def make_ua():
         "user-agent": "python-requests/"
         + requests.__version__
         + ",pygbif/"
-        + pygbif.__version__
+        + pygbif_uat.__version__
     }
 
 

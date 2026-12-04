@@ -1,4 +1,4 @@
-from pygbif.gbifutils import gbif_baseurl, gbif_POST
+from pygbif_uat.gbifutils import gbif_baseurl, gbif_POST
 
 
 def name_parser(name, **kwargs):

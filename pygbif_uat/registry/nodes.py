@@ -1,4 +1,4 @@
-from pygbif.gbifutils import (
+from pygbif_uat.gbifutils import (
     check_data,
     stop,
     gbif_baseurl,

@@ -1,4 +1,4 @@
-from pygbif.gbifutils import gbif_baseurl, gbif_GET
+from pygbif_uat.gbifutils import gbif_baseurl, gbif_GET
 
 
 def get(key, **kwargs):

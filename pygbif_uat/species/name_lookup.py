@@ -1,7 +1,7 @@
 import re
 import warnings
 
-from pygbif.gbifutils import bool2str, bn, requests_argset, gbif_GET, gbif_baseurl
+from pygbif_uat.gbifutils import bool2str, bn, requests_argset, gbif_GET, gbif_baseurl
 
 
 def name_lookup(

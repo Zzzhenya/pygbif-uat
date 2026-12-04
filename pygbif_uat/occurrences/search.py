@@ -1,7 +1,7 @@
 import re
 import warnings
 
-from pygbif.gbifutils import gbif_baseurl, bool2str, requests_argset, gbif_GET
+from pygbif_uat.gbifutils import gbif_baseurl, bool2str, requests_argset, gbif_GET
 
 # Sentinel value to detect if user explicitly provided checklistKey
 _DEFAULT_CHECKLIST = object()

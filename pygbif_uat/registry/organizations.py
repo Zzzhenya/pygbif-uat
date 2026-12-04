@@ -1,4 +1,4 @@
-from pygbif.gbifutils import (
+from pygbif_uat.gbifutils import (
     check_data,
     stop,
     gbif_baseurl,
@@ -9,7 +9,7 @@ from pygbif.gbifutils import (
 )
 
 
-def installations(
+def organizations(
     data="all",
     uuid=None,
     q=None,
@@ -20,10 +20,12 @@ def installations(
     **kwargs
 ):
     """
-  Installations metadata.
+  Organizations metadata.
 
   :param data: [str] The type of data to get. Default is all data. If not ``all``, then one
-     or more of ``contact``, ``endpoint``, ``dataset``, ``comment``, ``deleted``, ``nonPublishing``.
+     or more of ``contact``, ``endpoint``, ``identifier``, ``tag``, ``machineTag``,
+     ``comment``, ``hostedDataset``, ``ownedDataset``, ``deleted``, ``pending``,
+     ``nonPublishing``.
   :param uuid: [str] UUID of the data node provider. This must be specified if data
      is anything other than ``all``.
   :param q: [str] Query nodes. Only used when ``data='all'``. Ignored otherwise.
@@ -37,22 +39,20 @@ def installations(
 
   :return: A dictionary
 
-  References: http://www.gbif.org/developer/registry#installations
+  References: http://www.gbif.org/developer/registry#organizations
 
   Usage::
 
       from pygbif import registry
-      registry.installations(limit=5)
-      registry.installations(q="france")
-      registry.installations(uuid="b77901f9-d9b0-47fa-94e0-dd96450aa2b4")
-      registry.installations(data='contact', uuid="b77901f9-d9b0-47fa-94e0-dd96450aa2b4")
-      registry.installations(data='contact', uuid="2e029a0c-87af-42e6-87d7-f38a50b78201")
-      registry.installations(data='endpoint', uuid="b77901f9-d9b0-47fa-94e0-dd96450aa2b4")
-      registry.installations(data='dataset', uuid="b77901f9-d9b0-47fa-94e0-dd96450aa2b4")
-      registry.installations(data='deleted')
-      registry.installations(data='deleted', limit=2)
-      registry.installations(data=['deleted','nonPublishing'], limit=2)
-      registry.installations(identifierType='DOI', limit=2)
+      registry.organizations(limit=5)
+      registry.organizations(q="france")
+      registry.organizations(identifier=120)
+      registry.organizations(uuid="e2e717bf-551a-4917-bdc9-4fa0f342c530")
+      registry.organizations(data='contact', uuid="e2e717bf-551a-4917-bdc9-4fa0f342c530")
+      registry.organizations(data='deleted')
+      registry.organizations(data='deleted', limit=2)
+      registry.organizations(data=['deleted','nonPublishing'], limit=2)
+      registry.organizations(identifierType='DOI', limit=2)
   """
     args = {
         "q": q,
@@ -65,32 +65,36 @@ def installations(
         "all",
         "contact",
         "endpoint",
-        "dataset",
         "identifier",
         "tag",
         "machineTag",
         "comment",
+        "hostedDataset",
+        "ownedDataset",
         "deleted",
+        "pending",
         "nonPublishing",
     ]
     check_data(data, data_choices)
 
     def getdata(x, uuid, args, **kwargs):
-        if x not in ["all", "deleted", "nonPublishing"] and uuid is None:
+        nouuid = ["all", "deleted", "pending", "nonPublishing"]
+        if x not in nouuid and uuid is None:
             stop(
-                "You must specify a uuid if data does not equal all and data does not equal one of deleted or nonPublishing"
+                'You must specify a uuid if data does not equal "all" and data does not equal one of '
+                + ", ".join(nouuid)
             )
 
         if uuid is None:
             if x == "all":
-                url = gbif_baseurl + "installation"
+                url = gbif_baseurl + "organization"
             else:
-                url = gbif_baseurl + "installation/" + x
+                url = gbif_baseurl + "organization/" + x
         else:
             if x == "all":
-                url = gbif_baseurl + "installation/" + uuid
+                url = gbif_baseurl + "organization/" + uuid
             else:
-                url = gbif_baseurl + "installation/" + uuid + "/" + x
+                url = gbif_baseurl + "organization/" + uuid + "/" + x
 
         res = gbif_GET(url, args, **kwargs)
         return {"meta": get_meta(res), "data": parse_results(res, uuid)}

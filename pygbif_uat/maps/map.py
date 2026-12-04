@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 from appdirs import user_cache_dir
 
-from pygbif.gbifutils import requests_argset, has, gbif_GET_map
+from pygbif_uat.gbifutils import requests_argset, has, gbif_GET_map
 
 # Sentinel value to detect if user explicitly provided checklistKey
 _DEFAULT_CHECKLIST = object()

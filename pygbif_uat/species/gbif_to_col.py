@@ -2,7 +2,7 @@
 Convert GBIF Backbone taxon keys to COL Extended Release keys
 """
 
-from pygbif.gbifutils import gbif_GET, gbif_baseurl
+from pygbif_uat.gbifutils import gbif_GET, gbif_baseurl
 
 
 def gbif_to_col(
